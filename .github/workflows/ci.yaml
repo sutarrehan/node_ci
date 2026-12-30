@@ -3,7 +3,7 @@ name: node js docker ci pipeline
 on:
   push:
     branches: 
-      - main
+      - master
 
 jobs:
   build:
