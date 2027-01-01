@@ -75,7 +75,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
-          aws-region: eu-north-1
+          aws-region: ap-southeast-2
 
       # Step 9: Login to AWS ECR
       - name: Login to Amazon ECR
@@ -85,10 +85,10 @@ jobs:
       - name: Tag Docker Image
         run: |
           docker tag myapp:${{ github.sha }} \
-          705244908999.dkr.ecr.eu-north-1.amazonaws.com/node-ci-cd:${{ github.sha }}
+          705244908999.dkr.ecr.ap-southeast-2.amazonaws.com/node-ci-cd:${{ github.sha }}
 
       # Step 11: Push Docker Image to ECR
       - name: Push Docker Image
         run: |
           docker push \
-          705244908999.dkr.ecr.eu-north-1.amazonaws.com/node-ci-cd:${{ github.sha }}
+          705244908999.dkr.ecr.ap-southeast-2.amazonaws.com/node-ci-cd:${{ github.sha }}
